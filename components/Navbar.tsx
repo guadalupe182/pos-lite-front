@@ -15,6 +15,7 @@ export default function Navbar() {
     const [mounted, setMounted] = useState(false);
     const [isOpenModalOpen, setIsOpenModalOpen] = useState(false);
     const [isCloseModalOpen, setIsCloseModalOpen] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const { isOpen, refresh } = useCash();
     const { user } = useAuth();
@@ -37,6 +38,9 @@ export default function Navbar() {
         );
     }
 
+    const rawName = user?.name || user?.username || user?.sub || user?.email?.split('@')[0] || 'Usuario';
+    const displayName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+
     const handleCloseCashSuccess = () => {
         setIsCloseModalOpen(false);
         void refresh();
@@ -49,25 +53,34 @@ export default function Navbar() {
                     <Link href="/" className="text-xl font-black text-sky-400 tracking-tight">
                         SIPOVAD
                     </Link>
-                    <div className="flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-1 text-sm font-semibold">
-                        <Link href="/sales" className="hover:text-sky-300 transition-colors whitespace-nowrap">
+                    <button
+                        type="button"
+                        aria-label="Abrir menú"
+                        aria-expanded={isMenuOpen}
+                        onClick={() => setIsMenuOpen((open) => !open)}
+                        className="sm:hidden text-2xl leading-none px-2 py-1 rounded-lg hover:bg-slate-800 transition-colors"
+                    >
+                        {isMenuOpen ? '✕' : '☰'}
+                    </button>
+                    <div className={`${isMenuOpen ? 'flex' : 'hidden'} sm:flex flex-col sm:flex-row flex-wrap gap-x-3 sm:gap-x-4 gap-y-2 sm:gap-y-1 text-sm font-semibold w-full sm:w-auto order-last sm:order-none pt-2 sm:pt-0`}>
+                        <Link href="/sales" onClick={() => setIsMenuOpen(false)} className="hover:text-sky-300 transition-colors whitespace-nowrap">
                             Punto de Venta
                         </Link>
-                        <Link href="/products" className="hover:text-sky-300 transition-colors whitespace-nowrap">
+                        <Link href="/products" onClick={() => setIsMenuOpen(false)} className="hover:text-sky-300 transition-colors whitespace-nowrap">
                             Productos
                         </Link>
-                        <Link href="/license" className="hover:text-sky-300 transition-colors whitespace-nowrap">
+                        <Link href="/license" onClick={() => setIsMenuOpen(false)} className="hover:text-sky-300 transition-colors whitespace-nowrap">
                             Mi Licencia
                         </Link>
 
                         <HasFlag name={"MULTI_CASH"}>
-                            <Link href="/cash/multi-turn" className="hover:text-sky-300 transition-colors whitespace-nowrap">
+                            <Link href="/cash/multi-turn" onClick={() => setIsMenuOpen(false)} className="hover:text-sky-300 transition-colors whitespace-nowrap">
                                 Turnos
                             </Link>
                         </HasFlag>
 
                         <HasFlag name={"LOYALTY"}>
-                            <Link href="/loyalty" className="hover:text-sky-300 transition-colors whitespace-nowrap">
+                            <Link href="/loyalty" onClick={() => setIsMenuOpen(false)} className="hover:text-sky-300 transition-colors whitespace-nowrap">
                                 Puntos
                             </Link>
                         </HasFlag>
@@ -76,8 +89,8 @@ export default function Navbar() {
 
                 <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                     {user && (
-                        <span className="hidden sm:inline-block text-xs font-medium text-slate-300 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
-                            👤 {user.name || user.email || user.username || 'Usuario'}
+                        <span className="inline-block text-xs font-medium text-slate-300 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 whitespace-nowrap">
+                            👤 {displayName}
                         </span>
                     )}
 
