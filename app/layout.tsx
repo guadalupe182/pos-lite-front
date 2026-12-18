@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import OfflineBanner from "@/components/OfflineBanner";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CashProvider } from "@/contexts/CashContext";
@@ -35,6 +36,7 @@ export default function RootLayout({
             <FlagProvider>
                 <CashProvider>
                     <Navbar />
+                    <OfflineBanner />
                     <main>{children}</main>
                 </CashProvider>
             </FlagProvider>
