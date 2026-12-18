@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useCash } from '@/contexts/CashContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { CashCloseReportDto, getDailySummary, removeAuthToken } from '@/lib/api';
-import { clearLicenseFlags } from '@/contexts/FlagContext';
 
 interface CloseCashModalProps {
   isOpen: boolean;
@@ -84,7 +83,6 @@ export default function CloseCashModal({ isOpen, onClose, onSuccess }: CloseCash
       } catch {
         // Ignorar si el storage está bloqueado
       }
-      clearLicenseFlags();
     } catch (err: any) {
       const errorMessage = err?.message || 'Error al cerrar la caja';
       
