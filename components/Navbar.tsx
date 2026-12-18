@@ -38,7 +38,7 @@ export default function Navbar() {
         );
     }
 
-    const rawName = user?.name || user?.username || user?.sub || user?.email?.split('@')[0] || 'Usuario';
+    const rawName = (user?.name || user?.username || user?.sub || user?.email || 'Usuario').split('@')[0];
     const displayName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
 
     const handleCloseCashSuccess = () => {
